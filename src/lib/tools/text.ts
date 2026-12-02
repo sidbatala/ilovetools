@@ -1,0 +1,136 @@
+import type { ToolDef } from "../types";
+
+export const textTools: ToolDef[] = [
+  {
+    id: "word-counter", name: "Word Counter", icon: "type", pop: 7, feat: true, impl: "text:word-counter",
+    desc: "Count words, characters, sentences, paragraphs and reading time as you type.",
+    kw: "character counter,count words,letter count,reading time,text statistics,word count",
+    what: "Word Counter measures the length of your text in words, characters (with and without spaces), sentences, paragraphs and estimated reading and speaking time. It updates live as you type or paste.",
+    steps: ["Type or paste your text in the box.", "Read the live statistics shown beneath the input.", "Edit the text until you reach the length your essay, post or assignment requires."],
+    faqs: [
+      ["How are words counted?", "Words are sequences of characters separated by whitespace. Hyphenated terms such as 'well-known' count as one word."],
+      ["How is reading time estimated?", "Reading time assumes about 238 words per minute for silent reading and speaking time assumes about 150 words per minute."],
+      ["Does it count characters with spaces?", "Both counts are shown: characters including spaces and characters excluding whitespace."],
+    ],
+  },
+  {
+    id: "case-converter", name: "Case Converter", icon: "case", pop: 12, impl: "text:case-converter",
+    desc: "Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case and more.",
+    kw: "uppercase,lowercase,title case,sentence case,camelcase,snake case,kebab case,capitalize",
+    what: "Case Converter rewrites text in a different letter case. It supports uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case and alternating case.",
+    steps: ["Paste or type your text.", "Choose the case style from the drop-down menu.", "Copy the converted text or download it."],
+    faqs: [
+      ["What is title case?", "Title case capitalizes the first letter of each word. This tool capitalizes every word and doesn't apply style-guide exceptions for small words like 'of' or 'the'."],
+      ["What is the difference between camelCase and PascalCase?", "camelCase starts with a lowercase letter (myVariableName) while PascalCase starts with an uppercase letter (MyVariableName)."],
+      ["Does it work with accented letters?", "Yes. It uses the browser's Unicode-aware case functions."],
+    ],
+  },
+  {
+    id: "remove-duplicate-lines", name: "Remove Duplicate Lines", icon: "eraser", impl: "text:remove-duplicate-lines",
+    desc: "Delete repeated lines from a list while keeping the first occurrence.",
+    kw: "dedupe,unique lines,remove duplicates,clean list,deduplicate",
+    what: "This tool scans a list line by line and removes any line that has already appeared. The first occurrence is kept and the original order is preserved.",
+    steps: ["Paste your list with one item per line.", "Choose whether the comparison is case-sensitive and whether to trim whitespace.", "Copy the cleaned list and check how many duplicates were removed."],
+    faqs: [
+      ["Does it change the order of my lines?", "No. The first occurrence of each line stays where it was; only later repeats are removed."],
+      ["Can I ignore upper and lower case differences?", "Yes. Turn off 'Case sensitive' to treat 'Apple' and 'apple' as the same."],
+      ["Are empty lines removed?", "Blank lines count as duplicates of each other, so only one blank line is kept unless you enable 'Remove empty lines'."],
+    ],
+  },
+  {
+    id: "sort-lines", name: "Sort Lines", icon: "sort", impl: "text:sort-lines",
+    desc: "Sort lines alphabetically, numerically, by length or in random order.",
+    kw: "alphabetize,sort list,order lines,sort numbers,shuffle lines,reverse sort",
+    what: "Sort Lines reorders each line of your text. Choose alphabetical, numerical or length-based ordering, ascending or descending, or shuffle the lines randomly.",
+    steps: ["Paste your list with one item per line.", "Select the sort mode and direction.", "Copy the sorted result."],
+    faqs: [
+      ["How does numeric sorting work?", "Lines are compared by the number found at the start of the line, so 2 comes before 10, unlike alphabetical sorting."],
+      ["Is the alphabetical sort case-sensitive?", "No by default. Letters are compared using locale-aware rules; enable 'Case sensitive' to separate upper and lower case."],
+      ["Can I shuffle lines?", "Yes. The 'Random' mode shuffles lines using the Fisher–Yates algorithm."],
+    ],
+  },
+  {
+    id: "reverse-text", name: "Reverse Text", icon: "undo", impl: "text:reverse-text",
+    desc: "Reverse the characters, words or lines of any text.",
+    kw: "backwards text,mirror text,flip text,reverse string,reverse words",
+    what: "Reverse Text flips the order of your text. You can reverse every character, the order of words, or the order of lines.",
+    steps: ["Type or paste your text.", "Choose to reverse characters, words or lines.", "Copy the reversed output."],
+    faqs: [
+      ["What is the difference between reversing characters and words?", "Reversing characters turns 'hello world' into 'dlrow olleh'; reversing words gives 'world hello'."],
+      ["Does it handle emoji correctly?", "Yes. The tool reverses by Unicode code points, so most emoji stay intact."],
+      ["What is it used for?", "Common uses include puzzles, palindrome checks, simple text effects and reversing lists."],
+    ],
+  },
+  {
+    id: "find-and-replace", name: "Find and Replace Text", icon: "replace", impl: "text:find-replace",
+    desc: "Search and replace words or patterns in a block of text, with optional regex.",
+    kw: "replace text,search replace,regex replace,bulk replace,substitute",
+    what: "Find and Replace Text swaps every occurrence of a word or phrase for another. Optional case sensitivity, whole-word matching and regular expressions give you precise control.",
+    steps: ["Paste your text.", "Enter what to find and what to replace it with, and pick the options you need.", "Review the result and the number of replacements, then copy it."],
+    faqs: [
+      ["Can I use regular expressions?", "Yes. Enable 'Use regex' to use JavaScript regular expression syntax, including capture groups such as $1 in the replacement."],
+      ["What does 'whole word' do?", "It matches only complete words, so replacing 'cat' won't change 'category'."],
+      ["What if my regex is invalid?", "An error message explains the problem and the text is left unchanged."],
+    ],
+  },
+  {
+    id: "remove-extra-spaces", name: "Remove Extra Spaces", icon: "eraser", impl: "text:remove-extra-spaces",
+    desc: "Collapse repeated spaces, trim lines and tidy messy copied text.",
+    kw: "clean text,trim whitespace,remove blank lines,collapse spaces,remove line breaks",
+    what: "Remove Extra Spaces cleans text copied from PDFs, emails or web pages. It collapses runs of spaces, trims each line and can remove blank lines or all line breaks.",
+    steps: ["Paste the messy text.", "Select the cleanup options you need.", "Copy the tidy result."],
+    faqs: [
+      ["Can it remove line breaks as well?", "Yes. Enable 'Join lines' to merge everything into a single paragraph."],
+      ["Does it remove tabs?", "Tabs are treated as whitespace and collapsed to a single space when 'Collapse spaces' is enabled."],
+      ["Will it change my words?", "No. Only whitespace is modified."],
+    ],
+  },
+  {
+    id: "text-to-binary", name: "Text to Binary Converter", icon: "binary", impl: "text:text-binary",
+    desc: "Translate text to binary code and decode binary back to text.",
+    kw: "binary translator,ascii to binary,binary to text,utf-8 binary,bits",
+    what: "Text to Binary converts each byte of your text (UTF-8 encoded) into 8 binary digits, and decodes binary groups back into readable text.",
+    steps: ["Choose Encode or Decode.", "Type text, or paste binary digits grouped in eights.", "Copy the output."],
+    faqs: [
+      ["How is text turned into binary?", "Each character is encoded as one or more UTF-8 bytes, and every byte is written as eight 0s and 1s."],
+      ["Why do some characters need more than 8 bits?", "Characters outside basic ASCII, like é or emoji, use two to four UTF-8 bytes."],
+      ["What input does the decoder accept?", "Groups of 8 binary digits, separated by spaces or not. Any other character produces an error."],
+    ],
+  },
+  {
+    id: "morse-code-translator", name: "Morse Code Translator", icon: "radio", impl: "text:morse",
+    desc: "Convert text to Morse code and decode Morse back into letters.",
+    kw: "morse code,dots and dashes,morse decoder,telegraph,sos",
+    what: "Morse Code Translator converts letters, numbers and common punctuation into dots and dashes, and decodes Morse sequences back into text using the International Morse Code table.",
+    steps: ["Choose Text → Morse or Morse → Text.", "Enter your message; in Morse separate letters with spaces and words with a slash (/).", "Copy the translation."],
+    faqs: [
+      ["How do I separate words in Morse?", "Use a single space between letters and a forward slash with spaces ( / ) between words."],
+      ["Which characters are supported?", "The letters A–Z, digits 0–9 and common punctuation such as . , ? ! / ( ) & : ; = + - _ \" @."],
+      ["What does SOS look like?", "SOS is ... --- ... in Morse code."],
+    ],
+  },
+  {
+    id: "add-line-numbers", name: "Add Line Numbers", icon: "listordered", impl: "text:line-numbers",
+    desc: "Prefix every line of your text with a running number.",
+    kw: "number lines,numbered list,line numbering,code listing",
+    what: "Add Line Numbers prefixes each line of text with a number, which is handy for code listings, legal documents and numbered lists. Choose the starting value, separator and padding.",
+    steps: ["Paste your text.", "Pick the start number, separator and whether to pad with zeros.", "Copy the numbered output."],
+    faqs: [
+      ["Can I start from a number other than 1?", "Yes. Set the 'Start at' value to any integer."],
+      ["Are blank lines numbered?", "By default yes; enable 'Skip empty lines' to number only lines that contain text."],
+      ["Can I change the separator?", "Yes. The default is '. ' but you can use ': ', ') ' or any text you like."],
+    ],
+  },
+  {
+    id: "text-repeater", name: "Text Repeater", icon: "repeat", impl: "text:text-repeater",
+    desc: "Repeat a word, phrase or block of text as many times as you need.",
+    kw: "repeat text,duplicate text,multiply string,copy paste many times",
+    what: "Text Repeater duplicates your text a set number of times with a separator of your choice. It's useful for building test data, filler content or quick patterns.",
+    steps: ["Enter the text to repeat.", "Set the repeat count and choose a separator (space, new line, comma or none).", "Copy the result."],
+    faqs: [
+      ["Is there a maximum repeat count?", "The tool caps the count at 10,000 to keep your browser responsive."],
+      ["Can I put each repeat on a new line?", "Yes. Choose 'New line' as the separator."],
+      ["Can I repeat multi-line text?", "Yes. The whole block is repeated as written."],
+    ],
+  },
+];
